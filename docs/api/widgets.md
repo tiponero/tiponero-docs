@@ -128,7 +128,7 @@ This request creates a widget. The response contains the ID of the new widget.
 | `price_currency` | string | No | `FIAT_CURRENCY` | Fiat currency for `price_fiat` |
 | `goal_amount` | number | No | `0` | Donation goal amount. `0` disables the goal |
 | `goal_currency` | string | No | `"XMR"` | Goal currency. `"XMR"` or a supported fiat currency |
-| `goal_deadline` | integer | No | `0` | Optional Unix timestamp for the goal end date |
+| `goal_deadline` | integer | No | `0` | Optional Unix timestamp for the goal end date. After this time the goal progress stops counting new confirmations and shows as ended |
 
 `price_fiat` and `preset_amounts` are mutually exclusive in payment mode. A payment widget must have one of them.
 
