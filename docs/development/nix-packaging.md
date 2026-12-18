@@ -29,7 +29,7 @@ tiponero = pkgs.buildGoModule {
   subPackages = [ "cmd/tiponero" ];
 
   meta = {
-    description = "Self-hosted Monero donation platform";
+    description = "Self-hosted Monero payment engine";
     mainProgram = "tiponero";
   };
 };
