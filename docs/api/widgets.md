@@ -39,7 +39,7 @@ curl -H "Authorization: Bearer tip_<your_api_key>" \
       "theme": "dark",
       "show_stats": true,
       "redirect_url": "",
-      "confirmations": -1,
+      "confirmations": null,
       "price_fiat": 0,
       "price_currency": "",
       "goal_amount": 0,
@@ -83,7 +83,7 @@ curl -H "Authorization: Bearer tip_<your_api_key>" \
     "theme": "dark",
     "show_stats": true,
     "redirect_url": "",
-    "confirmations": -1,
+    "confirmations": null,
     "price_fiat": 0,
     "price_currency": "",
     "goal_amount": 0,
@@ -123,7 +123,7 @@ This request creates a widget. The response contains the ID of the new widget.
 | `thank_you_message` | string | No | `"Thank you for your donation!"` | Message after confirmation |
 | `primary_color` | string | No | `"#ff6600"` | Hex color for the widget accent |
 | `redirect_url` | string | No | `""` | HTTP or HTTPS URL for the redirect after confirmation |
-| `confirmations` | integer | No | `-1` | Required confirmations. `0` is 0-conf, `1` to `100`, `-1` uses the global `CONFIRMATIONS` value |
+| `confirmations` | integer\|null | No | `null` | Required confirmations. `0` is 0-conf, `1` to `100`, `null` or omitted uses the global `CONFIRMATIONS` value |
 | `price_fiat` | number | No | `0` | Fiat price for a payment widget. When set, the XMR amount uses the current rate |
 | `price_currency` | string | No | `FIAT_CURRENCY` | Fiat currency for `price_fiat` |
 | `goal_amount` | number | No | `0` | Donation goal amount. `0` disables the goal |
@@ -193,7 +193,7 @@ curl -X PATCH \
     "theme": "dark",
     "show_stats": true,
     "redirect_url": "",
-    "confirmations": -1,
+    "confirmations": null,
     "price_fiat": 0,
     "price_currency": "",
     "goal_amount": 0,
