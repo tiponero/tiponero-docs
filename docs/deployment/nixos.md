@@ -94,7 +94,6 @@ in {
     environment = {
       PORT = "3001";
       DATABASE_PATH = "/var/lib/tiponero/tiponero.db";
-      MONERO_RPC_URL = "http://127.0.0.1:18088";
       FIAT_CURRENCY = "USD";
       CONFIRMATIONS = "5";
       BASE_URL = "https://pay.example.com";
@@ -103,7 +102,7 @@ in {
 }
 ```
 
-The `EnvironmentFile` injects the sensitive variables (like `ENCRYPTION_KEY`) that agenix decrypts at boot. Set the other variables directly in `environment`.
+The `EnvironmentFile` injects the sensitive variables (like `ENCRYPTION_KEY`) that agenix decrypts at boot. Set the other variables directly in `environment`. Wallet RPC connection details are not environment variables: after the first start, open **Settings > Wallet** and set the RPC URL to `http://127.0.0.1:18088` with the credentials from `monero-rpc.age`.
 
 ### Secret File Format
 

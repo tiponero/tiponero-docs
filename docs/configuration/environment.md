@@ -46,18 +46,20 @@ TRANSACTION_EXPIRY=1h
 
 ## Key Derivation
 
-Tiponero never uses `ENCRYPTION_KEY` directly. It derives two sub-keys with HKDF-SHA256:
+Tiponero never uses `ENCRYPTION_KEY` directly. It derives three sub-keys with HKDF-SHA256:
 
 | Derived Key | Context | Purpose |
 |---|---|---|
 | Session key | `"session"` | Signs and encrypts the session cookies (`gorilla/sessions` CookieStore) |
 | Wallet key | `"wallet"` | Encrypts `rpc_password` and `wallet_password` in the database (AES-256-GCM) |
+| Notifications key | `"notifications"` | Encrypts webhook signing secrets and notification channel credentials (AES-256-GCM) |
 
 :::warning
 If you change `ENCRYPTION_KEY` after the initial setup:
 
 - All active sessions become invalid. Users must log in again.
 - The stored wallet passwords become unreadable. You must enter the wallet configuration again in Settings.
+- Stored webhook secrets and notification channel credentials become unreadable. Recreate or rotate them.
 
 Store this key in a safe location. If you lose the key, you must configure the wallet RPC credentials again.
 :::

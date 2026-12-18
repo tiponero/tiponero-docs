@@ -9,7 +9,7 @@ Tiponero handles financial data and cryptographic credentials. This guide covers
 
 ## Encryption Key
 
-The `ENCRYPTION_KEY` environment variable is the master secret. The application derives two sub-keys from it with HKDF-SHA256:
+The `ENCRYPTION_KEY` environment variable is the master secret. The application derives three sub-keys from it with HKDF-SHA256:
 
 | Derived Key | Context String | Purpose |
 |---|---|---|
@@ -35,6 +35,7 @@ A change to `ENCRYPTION_KEY` has these effects:
 |---|---|
 | All active sessions are invalidated | Users log in again |
 | Stored wallet passwords become unreadable | Re-enter wallet config in Settings |
+| Stored webhook secrets and channel credentials become unreadable | Rotate the webhook secrets and re-enter the channel credentials |
 | API keys continue to work | API keys use bcrypt, not the encryption key |
 
 There is no automated key rotation mechanism. To rotate the key, update the variable, restart the service, and enter the wallet credentials again.

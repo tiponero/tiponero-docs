@@ -22,7 +22,7 @@ POST /api/v1/transactions
 | `amount_xmr` | number | Amount in XMR. Use this or `amount_fiat`, not both |
 | `amount_fiat` | number | Amount in fiat. The XMR amount is computed at the current rate |
 | `currency` | string | Fiat currency for `amount_fiat`. Defaults to `FIAT_CURRENCY` |
-| `widget_id` | string | Optional. The widget supplies defaults and the payment page style |
+| `widget_id` | string | Optional. The widget supplies defaults, its confirmation policy, and the payment page style |
 | `description` | string | Merchant-facing label, also shown on the payment page |
 | `donor_name` | string | Optional payer name |
 | `note` | string | Optional payer note |
@@ -83,7 +83,9 @@ curl -X POST https://tiponero.example/api/v1/transactions \
 }
 ```
 
-Send the payer to `payment_url`. Poll `status_url` if you render your own checkout.
+Send the payer to `payment_url`. A request without a widget uses `/pay/<id>`. A request with a widget uses `/widget/<widget_id>/donation/<id>`, which renders the payment page in the widget style.
+
+`status_url` serves the HTML fragment that the hosted payment page polls. For your own checkout, poll `GET /api/v1/transactions/{id}` and read `status`.
 
 ## Amount rules
 

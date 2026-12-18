@@ -17,6 +17,7 @@ This document explains what Tiponero Core does. The sections follow the order in
 |---|---|---|
 | Administrator | `/admin` | Configure the wallet, create widgets, review transactions |
 | Visitor | `/widget/{id}` | Pay or donate XMR |
+| Visitor | `/widget/{id}/donation/{tx}` or `/pay/{tx}` | Pay a payment request |
 | Site owner | `/widget/{id}/badge.svg` | Show a live badge on a web page |
 | API client | `/api/v1` | Automate widgets, transactions, and wallet settings |
 
@@ -27,7 +28,9 @@ This document explains what Tiponero Core does. The sections follow the order in
 | Wallet setup | `POST /admin/settings/wallet` | Admin session |
 | Widget creation | `POST /admin/widgets` or `POST /api/v1/widgets` | Admin session or API key |
 | Donation or payment | `POST /widget/{id}/donate` | None |
-| Status polling | `GET /widget/{id}/donation/{tx}/status` | None |
+| Payment request | `POST /api/v1/transactions` | API key |
+| Hosted payment page | `GET /widget/{id}/donation/{tx}` or `GET /pay/{tx}` | None |
+| Status polling | `GET /widget/{id}/donation/{tx}/status` or `GET /pay/{tx}/status` | None |
 | Badge request | `GET /widget/{id}/badge.svg` | None |
 | API request | `/api/v1/*` | Bearer API key |
 

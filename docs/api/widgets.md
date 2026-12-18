@@ -39,6 +39,12 @@ curl -H "Authorization: Bearer tip_<your_api_key>" \
       "theme": "dark",
       "show_stats": true,
       "redirect_url": "",
+      "confirmations": -1,
+      "price_fiat": 0,
+      "price_currency": "",
+      "goal_amount": 0,
+      "goal_currency": "XMR",
+      "goal_deadline": 0,
       "created_at": 1700000000,
       "updated_at": 1700000000
     }
@@ -77,6 +83,12 @@ curl -H "Authorization: Bearer tip_<your_api_key>" \
     "theme": "dark",
     "show_stats": true,
     "redirect_url": "",
+    "confirmations": -1,
+    "price_fiat": 0,
+    "price_currency": "",
+    "goal_amount": 0,
+    "goal_currency": "XMR",
+    "goal_deadline": 0,
     "created_at": 1700000000,
     "updated_at": 1700000000
   }
@@ -110,7 +122,15 @@ This request creates a widget. The response contains the ID of the new widget.
 | `custom_message` | string | No | `"Your support is appreciated!"` | Message above the form |
 | `thank_you_message` | string | No | `"Thank you for your donation!"` | Message after confirmation |
 | `primary_color` | string | No | `"#ff6600"` | Hex color for the widget accent |
-| `redirect_url` | string | No | `""` | URL for the redirect after confirmation (payment mode) |
+| `redirect_url` | string | No | `""` | HTTP or HTTPS URL for the redirect after confirmation |
+| `confirmations` | integer | No | `-1` | Required confirmations. `0` is 0-conf, `1` to `100`, `-1` uses the global `CONFIRMATIONS` value |
+| `price_fiat` | number | No | `0` | Fiat price for a payment widget. When set, the XMR amount uses the current rate |
+| `price_currency` | string | No | `FIAT_CURRENCY` | Fiat currency for `price_fiat` |
+| `goal_amount` | number | No | `0` | Donation goal amount. `0` disables the goal |
+| `goal_currency` | string | No | `"XMR"` | Goal currency. `"XMR"` or a supported fiat currency |
+| `goal_deadline` | integer | No | `0` | Optional Unix timestamp for the goal end date |
+
+`price_fiat` and `preset_amounts` are mutually exclusive in payment mode. A payment widget must have one of them.
 
 **Example:**
 
@@ -141,7 +161,7 @@ curl -X POST \
 PATCH /api/v1/widgets/{id}
 ```
 
-This request updates some fields of a widget. Include only the fields that you want to change.
+This request updates some fields of a widget. Include only the fields that you want to change. It accepts the same fields as `POST /api/v1/widgets` and applies the same validation.
 
 **Example:**
 
@@ -173,6 +193,12 @@ curl -X PATCH \
     "theme": "dark",
     "show_stats": true,
     "redirect_url": "",
+    "confirmations": -1,
+    "price_fiat": 0,
+    "price_currency": "",
+    "goal_amount": 0,
+    "goal_currency": "XMR",
+    "goal_deadline": 0,
     "created_at": 1700000000,
     "updated_at": 1700003600
   }
