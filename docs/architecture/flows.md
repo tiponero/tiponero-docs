@@ -572,7 +572,7 @@ The CSV columns are: ID, Type, Amount (XMR), Received (XMR), Fiat Amount, Fiat C
 10. The application serves one user. `GetUser()` reads the first row only.
 11. Admin forms carry a CSRF token that matches the `tiponero_csrf` cookie. The session cookie uses `SameSite=Lax`.
 12. A per-IP rate limiter covers login, widget creation, the admin panel, and the API.
-13. The schema has no migrations. Existing databases need `ALTER TABLE "transaction" ADD COLUMN received_amount INTEGER NOT NULL DEFAULT 0` before the new binary starts.
+13. The schema migrates on startup. `internal/database/sqlite.go` adds any missing column with an idempotent `ALTER TABLE`.
 14. `get_transfers` returns every transfer of the wallet. The monitor deduplicates by transaction hash and subaddress index, then sums by subaddress.
 15. A chain reorganization can lower the state of an active transaction. A confirmed transaction is no longer polled and keeps its state.
 16. The monitor starts its first cycle 30 seconds after process start.
